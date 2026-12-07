@@ -1,25 +1,18 @@
-const readline = require("readline");
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-rl.question("Enter the number: ",function(num){
-    num = Number(num);
-    let found = false;
-    for(let i=2;i<num;i++){
-        if(num%i==0){
-            found=true;
+function checkPrime() {
+    let input = document.getElementById("primeNum").value;
+    let num = Number(input);
+    let isPrime = true;
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) {
+            isPrime = false;
             break;
         }
-        
     }
-    if(found || num<=1){
-        console.log("Number is not Prime");
+    if (isPrime) {
+        document.getElementById("primeResult").textContent = "Prime Number";
     }
-    else{
-        console.log("Number is a Prime");
+    else {
+        document.getElementById("primeResult").textContent = "Not a Prime Number";
     }
-
-
-});
+}

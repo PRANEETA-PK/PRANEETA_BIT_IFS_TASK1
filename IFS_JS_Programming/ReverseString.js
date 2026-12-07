@@ -1,16 +1,9 @@
-const readline = require("readline");
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-rl.question("Enter the String: ",function(s){
-
-
- s = String(s);
-let s1 = "";
-for(let i=s.length-1;i>=0;i--){
-    s1+=s[i];
+function reverseString() {
+    let str = document.getElementById("str").value;
+    let reversed = "";
+    for (let i = str.length - 1; i >= 0; i--) {
+        reversed += str[i];
+    }
+    document.getElementById("reverseResult").textContent = "Reversed String: " + reversed;
 }
-console.log(s1);
-});

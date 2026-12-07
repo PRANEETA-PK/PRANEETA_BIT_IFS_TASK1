@@ -1,19 +1,17 @@
-const readline = require("readline");
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-
-rl.question("Enter array elements: ", function(input) {
-
-    let arr = input.split(" ").map(Number);
-    arr.sort((a,b)=>a-b);
-    console.log(arr[arr.length-1]);
-     console.log(arr[0]);
-
-
-
-
-
-});
+function findMinMax() {
+    let input = document.getElementById("arrayNum").value;
+    let arr = input.split(",").map(Number);
+    let largest = arr[0];
+    let smallest = arr[0];
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > largest) {
+            largest = arr[i];
+        }
+        if (arr[i] < smallest) {
+            smallest = arr[i];
+        }
+    }
+    document.getElementById("minMaxResult").textContent =
+        "Largest: " + largest + "  Smallest: " + smallest;
+}

@@ -1,25 +1,23 @@
-const readline = require("readline");
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-rl.question("Enter num1: ",function(a){
-    rl.question("Enter num2: ",function(b){
-        rl.question("Enter num3: ",function(c){
+function findLargest() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+    let c = document.getElementById("num3").value;
 
-        a = Number(a);
-        b = Number(b);
-        c = Number(c); 
-if(a>b && a>c){
-    console.log(a +" is largest");
+    if (a === "" || b === "" || c === "") {
+        document.getElementById("largestResult").textContent = "Please enter all three numbers";
+        return;
+    }
+    a = Number(a);
+    b = Number(b);
+    c = Number(c);
+    if (a >= b && a >= c) {
+        document.getElementById("largestResult").textContent = "Largest number is " + a;
+    }
+    else if (b >= a && b >= c) {
+        document.getElementById("largestResult").textContent = "Largest number is " + b;
+    }
+    else {
+        document.getElementById("largestResult").textContent = "Largest number is " + c;
+    }
 }
-else if(b>a && b>c){
-    console.log(b +" is largest")
-}
-else{
-    console.log(c +" is largest");
-}
-        })
-    })
-});

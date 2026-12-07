@@ -1,23 +1,12 @@
-const readline = require("readline");
-const rl = readline.createInterface({
-    input:process.stdin,
-    output:process.stdout
 
-});
-rl.question("Enter the String: ",function(input){
-    let str = String(input);
-    str = str.toLowerCase();
+function countVowels() {
+    let str = document.getElementById("vowelString").value;
     let count = 0;
-    for(let c of str){
-        if(c=='a'||c=='e'||c=='i'||c=='o'||c=='u'){
+    let vowels = "aeiouAEIOU";
+    for (let i = 0; i < str.length; i++) {
+        if (vowels.includes(str[i])) {
             count++;
         }
     }
-    console.log(count);
-    
-
-
-
-
-
-})
+    document.getElementById("vowelResult").textContent = "Number of vowels: " + count;
+}
